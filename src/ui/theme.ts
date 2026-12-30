@@ -1,18 +1,33 @@
-import type { Flag } from '@/api/types';
-
+/** Design tokens: colours from the MSIL Day One design (msil-new), layout from HR Assist. Change a value here and the whole app follows. */
 export const C = {
-  navy: '#161F73', navyD: '#0C1250', blue: '#2B37A8', teal: '#0E9F8A', tealD: '#07796A', tealL: '#E4F5F1',
-  amber: '#C97C1E', amberL: '#FBF0E2', rust: '#B8503F', rustL: '#F8E6E2', red: '#A3192B', redL: '#FBE3E6',
-  ink: '#141A35', muted: '#5B6484', grey: '#8D93AA', line: '#E1E6F5', pale: '#EEF1FC', bg: '#F5F7FC', white: '#FFFFFF', onNavy: '#B9C1F0',
-};
-export const FONT = { 400: 'Inter_400Regular', 500: 'Inter_500Medium', 600: 'Inter_600SemiBold', 700: 'Inter_700Bold', 800: 'Inter_800ExtraBold' } as const;
-export const SHADOW = { card: '0px 6px 18px -10px rgba(22,31,115,0.28)', lift: '0px 16px 32px -14px rgba(22,31,115,0.45)' };
-export const BAR = 96;
+  navy: '#121521',
+  navyLight: '#3B4054',
+  navyDeep: '#0E0F17',
+  amber: '#FF6B3D',
+  amberSoft: '#FFEFE6',
+  white: '#FFFFFF',
+  grey: '#F6F7FB',
+  ink: '#11131C',
+  muted: '#5B6175',
+  onNavy: 'rgba(236,234,246,0.82)',
+  line: 'rgba(18,21,33,0.12)',
+  tint: 'rgba(18,21,33,0.07)',
+} as const;
 
-export const FLAG: Record<Flag, { label: string; fg: string; bg: string }> = {
-  normal: { label: 'Normal', fg: C.tealD, bg: C.tealL },
-  high: { label: 'High', fg: C.rust, bg: C.rustL },
-  low: { label: 'Low', fg: C.amber, bg: C.amberL },
-  critical: { label: 'Critical', fg: C.red, bg: C.redL },
-  text: { label: 'Result', fg: C.muted, bg: C.pale },
-};
+export const FONT = {
+  300: 'Roboto_300Light',
+  400: 'Roboto_400Regular',
+  500: 'Roboto_500Medium',
+  600: 'Roboto_600SemiBold',
+  700: 'Roboto_700Bold',
+} as const;
+
+export const SHADOW = {
+  card: '0px 14px 30px -18px rgba(17,19,28,0.35)',
+  button: '0px 12px 24px -14px rgba(17,19,28,0.55)',
+  chip: '4px 6px 12px -3px rgba(18,21,33,0.28)',
+} as const;
+
+/** Space kept free at the bottom of every page for the bottom bar, and for a fixed button above it. */
+export const BAR_SPACE = 104;
+export const FOOTER_SPACE = 172;

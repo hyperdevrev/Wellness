@@ -1,26 +1,29 @@
 {
   "expo": {
-    "name": "MSIL Wellness",
-    "slug": "msil-wellness",
+    "name": "EXONE1",
+    "slug": "exone1-app",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "scheme": "msilwellness",
+    "scheme": "exone1",
     "userInterfaceStyle": "light",
-    "ios": { "supportsTablet": false, "bundleIdentifier": "com.example.msilwellness" },
+    "ios": { "supportsTablet": true, "bundleIdentifier": "com.example.exone1" },
     "android": {
-      "package": "com.example.msilwellness",
+      "package": "com.example.exone1",
       "adaptiveIcon": {
+        "backgroundColor": "#121521",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
-      }
+      },
+      "predictiveBackGestureEnabled": false
     },
-    "web": { "favicon": "./assets/favicon.png", "output": "single" },
+    "web": { "favicon": "./assets/favicon.png", "bundler": "metro" },
     "plugins": [
       "expo-router",
       "expo-font",
-      ["expo-splash-screen", { "image": "./assets/splash-icon.png", "imageWidth": 160, "backgroundColor": "#161F73" }]
+      ["expo-splash-screen", { "image": "./assets/splash-icon.png", "imageWidth": 160, "backgroundColor": "#121521" }],
+      ["expo-notifications", { "icon": "./assets/notification-icon.png", "color": "#121521", "defaultChannel": "default" }]
     ],
     "experiments": { "typedRoutes": true }
   }

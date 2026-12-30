@@ -1,43 +1,56 @@
-# MSIL Wellness (pilot app)
+# EXONE1 app
 
-Android and iPhone app for the Employee Wellness health report pilot. It reads lab results from the pilot hospital's Patient Lab Information API and shows each value against its reference range.
+A React Native (Expo) app for Android and iPhone. It covers the new joiner journey (Arjun) and the manager journey (Vikram) in one app.
 
-## What it does
+## See it on your phone
 
-- Sign in with staff ID and a one-time code (any 6 digits in this pilot build).
-- Home: latest checkup, results out of range, what changed since last year, consultation status, next checkup due, health drives.
-- Reports: this year's laboratory reports, each value against its range. Download as PDF.
-- History: every checkup on record and a trend for each result. In sample mode the 2024 and 2025 checkups are made-up demo data.
-- Consult: book, reschedule or cancel a consultation with an MSIL medical centre doctor (in person or video), with consent to share the report. Doctors and slots are samples.
-- API: runs Token → PatientlabInfo → PatientLabInfoDetails, shows each request and response, and checks the data. Radiology (for example MRI) is left out: the pilot covers laboratory reports.
+1. Install Node.js 22 (22.13 or later) on your computer, and **Expo Go** on your phone.
+2. In this folder, run `npm install`, then `npx expo start`.
+3. Scan the QR code with Expo Go (Android) or the Camera app (iPhone). The phone and computer must be on the same Wi-Fi. If the office network blocks this, run `npx expo start --tunnel`.
 
-## Sample and live data
+Sign in with any staff ID of 4 or more numbers and any sample password or code. Do not enter a real password.
 
-- **Sample data** replays the responses printed in the hospital's API document, through the same code used for live data.
-- **Live API**: enter the API address, test username and password, registration number and dates. The password is not saved.
+## Get an Android APK to share
 
-For production, the app must call an MSIL server, which holds the hospital credentials. Do not put real credentials in the app.
+**Option A: GitHub.** Put the contents of this folder at the top level of a GitHub repository. Open Actions > Android APK > Run workflow, then download `exone1-apk`.
 
-## Build the Android app
+**Option B: Expo build service.** With a free Expo account, run `npx eas-cli build -p android --profile preview`. It gives you an install link.
 
-1. Upload everything in this folder to a GitHub repository (the `.github` folder may need to be created by hand: `.github/workflows/android-apk.yml`).
-2. Actions → Android APK → Run workflow.
-3. Download `wellness-apk` from the finished run.
+The GitHub APK is signed with a test key. It is for testing, not for the Play Store.
 
-Or run on a phone with Expo Go: `npm install`, then `npx expo start`.
+## The journey
+
+| New joiner | Manager |
+| --- | --- |
+| Sign in, offer and signature, roadmap, stay, hotel bus, induction, Press Shop, progress, Friday hours, leave | Team today, leave request, view and change dates, approve or reject, compliance and certifications |
+
+The round button in the bottom bar switches between Employee and Manager. "Restart the demo" is in Profile.
 
 ## Where things are
 
 | To change | Open |
 | --- | --- |
-| API calls and the run log | `src/api/client.ts` |
-| Mapping hospital fields to the app | `src/api/normalize.ts` |
-| Sample responses from the API document | `src/api/sample.ts` |
-| PDF layout | `src/api/pdf.ts` |
-| Doctors, slots, history grouping | `src/data/care.ts` |
-| Demo earlier checkups | `src/api/history.ts` |
-| Screens | `src/app/` |
-| Colours and fonts | `src/ui/theme.ts` |
+| Texts, pictures, schedules (Liferay CMS and DAM content) | `src/data/content.ts` |
+| Step order, 49-hour week, 9-hour Friday limit (personalization rules) | `src/data/rules.ts` |
+| Services shown in the app | `src/data/modules.ts` |
+| Connections to Liferay, HR, attendance and sign-in | `src/services/api.ts` |
+| Notifications | `src/services/notify.ts` |
+| Colours, fonts, shadows | `src/ui/theme.ts` |
+| Screens | `src/app/` and `src/screens/` |
+
+To add a service: add one line in `src/data/modules.ts` and one screen file in `src/app/(app)/`. It then appears in All services and in search.
+
+## Sample today, real later
+
+- All people, dates, hours, numbers and results are sample data. Nothing is sent to Liferay or to any HR system.
+- Sign-in accepts any ID. Connect the company sign-in before real use.
+- The signature is kept on the phone only. It is not a legal e-signature.
+- Both roles run on one phone. A real manager on another phone needs the Liferay workflow and a push service.
+- The app date is fixed to the sample journey (December 2026 and January 2027).
+- The bus reminder switch saves the choice, but does not schedule a reminder yet.
+- "Remind" in My team, "Call" for a person, and "Directions" show a message only. Quick dials open the phone's dialler with sample numbers.
+- The safety video is an animation drawn in the app. Replace it with the real file from the media library.
+- `com.example.exone1` in `app.json` is a placeholder. Set your own ID before a store release.
 
 ## Checks
 
