@@ -1,14 +1,16 @@
 import { Redirect, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
+import { series } from '@/data/care';
 import { useStore } from '@/state/store';
 import { Card, Icon, Pill, RangeBar, Screen, st, T } from '@/ui/base';
 import { titleCase } from '@/ui/report';
 import { C, FLAG } from '@/ui/theme';
+import { Trend } from '@/ui/trend';
 
 export default function ParamScreen() {
   const { r: rid, k } = useLocalSearchParams<{ r: string; k: string }>();
-  const { report } = useStore();
+  const { s, report } = useStore();
   const r = report(rid);
   const p = r?.params.find((x) => x.key === k);
   const [raw, setRaw] = useState(false);
@@ -33,6 +35,13 @@ export default function ParamScreen() {
           {[['Low', '#F4DEC0'], ['Normal', '#BFE6DD'], ['High', '#F1D2CB']].map(([l, c]) => <View key={l} style={[st.row, { gap: 6 }]}><View style={{ width: 12, height: 12, borderRadius: 4, backgroundColor: c }} /><T size={12.5} color={C.muted}>{l}</T></View>)}
         </View>
       </Card>
+      {series(s.reports, p.fieldId).length > 1 && (
+        <Card style={{ gap: 6 }}>
+          <T w={700} size={15}>Across your checkups</T>
+          <Trend points={series(s.reports, p.fieldId)} />
+          {s.reports.some((x) => x.demo) && <T size={11.5} color={C.grey}>Earlier years are demo data.</T>}
+        </Card>
+      )}
       <Card style={{ flexDirection: 'row', flexWrap: 'wrap', rowGap: 14 }}>
         {facts.map(([a, b]) => <View key={a} style={{ width: '50%', paddingRight: 8 }}><T size={12} color={C.muted}>{a}</T><T w={600} size={14.5}>{b}</T></View>)}
       </Card>

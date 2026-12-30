@@ -1,3 +1,4 @@
+import { demoHistory } from './history';
 import { counts, detailRequestFrom, pendingFromList, reportsFromDetails } from './normalize';
 import { SAMPLE_DETAIL, SAMPLE_DETAIL_REQUEST, SAMPLE_LIST, SAMPLE_LIST_QUERY, SAMPLE_TOKEN } from './sample';
 import type { CallLog, DetailRequest, DetailResponse, ListResponse, Report, TokenResponse } from './types';
@@ -43,12 +44,12 @@ export async function runSample(): Promise<RunResult> {
   log.push({ step: 'Token', method: 'POST', path: '/api/Token/GetToken', ok: true, ms: 0, note: 'Document sample', body: { userName: '<API_USERNAME>', password: '••••••' }, response: SAMPLE_TOKEN });
   await wait(450);
   const q = new URLSearchParams(SAMPLE_LIST_QUERY).toString();
-  log.push({ step: 'Patient lab info', method: 'GET', path: `/api/VCP/PatientlabInfo?${q}`, ok: true, ms: 0, note: `${SAMPLE_LIST.data.length} record (document sample)`, response: SAMPLE_LIST });
+  log.push({ step: 'Patient lab info', method: 'GET', path: `/api/VCP/PatientlabInfo?${q}`, ok: true, ms: 0, note: `${SAMPLE_LIST.data.length} record (MRI, outside the pilot)`, response: SAMPLE_LIST });
   await wait(450);
   log.push({ step: 'Lab info details', method: 'POST', path: '/api/VCP/PatientLabInfoDetails', ok: true, ms: 0, note: `${SAMPLE_DETAIL.DoctorLabDetails.length} rows (document sample)`, body: SAMPLE_DETAIL_REQUEST, response: SAMPLE_DETAIL });
-  // In the document the details sample (CBC) is not the list sample's record (MRI BRAIN, Not Ready), so both are shown.
-  const reports = [...reportsFromDetails(SAMPLE_DETAIL.DoctorLabDetails), ...SAMPLE_LIST.data.filter((x) => /not/i.test(x.status)).map(pendingFromList)];
-  return { ok: true, reports, log, checks: checksFor(reports, SAMPLE_DETAIL, true) };
+  // The list sample is an MRI, which is outside the pilot (laboratory reports only), so only the CBC is shown.
+  const current = reportsFromDetails(SAMPLE_DETAIL.DoctorLabDetails);
+  return { ok: true, reports: [...current, ...demoHistory()], log, checks: checksFor(current, SAMPLE_DETAIL, true) };
 }
 
 /** Live mode: Token → PatientlabInfo → PatientLabInfoDetails for each record. */
@@ -66,7 +67,8 @@ export async function runLive(c: LiveConfig, onStep?: (log: CallLog[]) => void):
     const listPath = `/api/VCP/PatientlabInfo?${query}`;
     const list = await call<ListResponse>(log, 'Patient lab info', 'GET', base + listPath, listPath, undefined, tok.access_token);
     step();
-    const items = Array.isArray(list?.data) ? list.data : [];
+    // Radiology (labType "X", for example MRI) is outside the pilot, which covers laboratory reports only.
+    const items = (Array.isArray(list?.data) ? list.data : []).filter((x) => x.labType !== 'X' && !/radiolog|imaging/i.test(x.stationName ?? ''));
     const reports: Report[] = [];
     const rows: DetailResponse = { DoctorLabDetails: [], status: '', errorCode: 0, message: '', flag: null, getId: null, visitType: null };
     for (const it of items) {

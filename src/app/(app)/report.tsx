@@ -1,10 +1,10 @@
-import { Redirect, useLocalSearchParams } from 'expo-router';
+import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { Fragment, useState } from 'react';
 import { View } from 'react-native';
 import { counts, showDate } from '@/api/normalize';
 import { downloadReport } from '@/api/pdf';
 import { useStore } from '@/state/store';
-import { Btn, Card, Icon, Screen, Segments, st, T } from '@/ui/base';
+import { Btn, Card, Chip, Icon, Screen, Segments, st, T } from '@/ui/base';
 import { ParamRow, titleCase } from '@/ui/report';
 import { C } from '@/ui/theme';
 
@@ -35,7 +35,12 @@ export default function ReportScreen() {
           <Segments dark items={[`Out of range ${c.out}`, `All results ${c.total}`]} value={tab} onChange={setTab} />
         </View>
       ) : undefined}
-      footer={!pending ? <Btn icon="down" title={r.pdfUrl ? 'Download hospital PDF' : 'Download report (PDF)'} onPress={download} style={{ flex: 1 }} /> : undefined}>
+      footer={!pending ? (
+        <>
+          <Btn kind="line" icon="down" title="PDF" onPress={download} style={{ flex: 0.42 }} />
+          <Btn icon="cal" title="Consult a doctor" onPress={() => router.push({ pathname: '/book', params: { r: r.id } })} style={{ flex: 1 }} />
+        </>
+      ) : undefined}>
       {pending ? (
         <Card style={{ gap: 10, alignItems: 'center', paddingVertical: 28 }}>
           <View style={[st.center, { width: 64, height: 64, borderRadius: 32, backgroundColor: C.amberL }]}><Icon name="clock" size={30} color={C.amber} /></View>
@@ -44,6 +49,7 @@ export default function ReportScreen() {
         </Card>
       ) : (
         <>
+          {r.demo && <Chip icon="alert" text="Demo data: a made-up earlier checkup, not from the hospital" />}
           <Card style={[st.row, { gap: 14 }]}>
             {[[c.total - c.out, 'In range', C.tealD], [c.out - c.critical, 'Out of range', C.rust], [c.critical, 'Critical', C.red]].map(([n, l, col]) => (
               <View key={String(l)} style={{ flex: 1, alignItems: 'center' }}><T w={800} size={24} color={String(col)}>{n}</T><T size={12} color={C.muted}>{l}</T></View>

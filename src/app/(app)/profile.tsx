@@ -12,7 +12,7 @@ export default function Profile() {
     </Card>
   );
   return (
-    <Screen tabs eyebrow="Profile" title={EMPLOYEE.name}>
+    <Screen back eyebrow="Profile" title={EMPLOYEE.name}>
       <Card style={{ flexDirection: 'row', flexWrap: 'wrap', rowGap: 14 }}>
         {[['Employee code', EMPLOYEE.code], ['Staff ID used', s.staffId || 'Not given'], ['Hospital registration no.', s.mode === 'live' ? s.live.registrationNo || 'Not set' : 'Not in sample'], ['Data source', s.mode === 'live' ? 'Live hospital API' : 'API document sample']].map(([a, b]) => (
           <View key={a} style={{ width: '50%', paddingRight: 8 }}><T size={12} color={C.muted}>{a}</T><T w={600} size={14.5}>{b}</T></View>

@@ -5,11 +5,11 @@ Android and iPhone app for the Employee Wellness health report pilot. It reads l
 ## What it does
 
 - Sign in with staff ID and a one-time code (any 6 digits in this pilot build).
-- Home: latest report, how many results are out of range, a "needs attention" list, reports still awaiting results.
-- Report: out-of-range and all results, each with a range bar; sections from the hospital's heading rows.
-- Result: value, range, critical limits, the hospital's own flags, and the row exactly as received.
-- Download: opens the hospital PDF when the API gives one (PDFURL), otherwise makes a PDF from the values.
-- Hospital API: runs Token → PatientlabInfo → PatientLabInfoDetails, shows each request and response, and checks the data.
+- Home: latest checkup, results out of range, what changed since last year, consultation status, next checkup due, health drives.
+- Reports: this year's laboratory reports, each value against its range. Download as PDF.
+- History: every checkup on record and a trend for each result. In sample mode the 2024 and 2025 checkups are made-up demo data.
+- Consult: book, reschedule or cancel a consultation with an MSIL medical centre doctor (in person or video), with consent to share the report. Doctors and slots are samples.
+- API: runs Token → PatientlabInfo → PatientLabInfoDetails, shows each request and response, and checks the data. Radiology (for example MRI) is left out: the pilot covers laboratory reports.
 
 ## Sample and live data
 
@@ -34,6 +34,8 @@ Or run on a phone with Expo Go: `npm install`, then `npx expo start`.
 | Mapping hospital fields to the app | `src/api/normalize.ts` |
 | Sample responses from the API document | `src/api/sample.ts` |
 | PDF layout | `src/api/pdf.ts` |
+| Doctors, slots, history grouping | `src/data/care.ts` |
+| Demo earlier checkups | `src/api/history.ts` |
 | Screens | `src/app/` |
 | Colours and fonts | `src/ui/theme.ts` |
 

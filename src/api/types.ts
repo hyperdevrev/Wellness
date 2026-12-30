@@ -37,7 +37,12 @@ export interface Report {
   id: string; serviceName: string; source: string; station: string; status: 'ready' | 'pending'; statusText: string;
   labNo: string; diagSampleId: string; serviceId: number; orderedAt: Date | null; reportedAt: Date | null;
   orderedText: string; reportedText: string; pdfUrl: string; params: Param[]; list?: RawListItem;
+  /** Made-up earlier checkup used only to demo history in sample mode. */
+  demo?: boolean;
 }
+
+export interface Doctor { id: string; title: string; place: string; modes: ('In person' | 'Video call')[] }
+export interface Appt { id: string; doctorId: string; mode: string; date: string; time: string; reportId: string; share: boolean; reason: string; status: 'booked' | 'cancelled' }
 
 export interface CallLog {
   step: string; method: string; path: string; ok: boolean; ms: number; note: string; body?: unknown; response?: unknown;

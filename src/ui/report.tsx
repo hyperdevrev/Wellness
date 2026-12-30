@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { Pressable, View } from 'react-native';
 import { counts, showDate } from '@/api/normalize';
 import type { Param, Report } from '@/api/types';
-import { Card, Icon, Pill, RangeBar, st, T } from './base';
+import { Card, Chip, Icon, Pill, RangeBar, st, T } from './base';
 import { C } from './theme';
 
 export function ParamRow({ p, report, compact }: { p: Param; report: Report; compact?: boolean }) {
@@ -38,7 +38,8 @@ export function ReportCard({ r }: { r: Report }) {
         <View style={{ flex: 1 }}>
           <T w={700} size={15.5}>{titleCase(r.serviceName)}</T>
           <T size={13} color={C.muted}>{r.station} · Lab no. {r.labNo}</T>
-          <T size={13} color={C.muted}>{pending ? 'Ordered' : 'Ordered'} {showDate(r.orderedAt)}</T>
+          <T size={13} color={C.muted}>Ordered {showDate(r.orderedAt)}</T>
+          {r.demo && <View style={{ marginTop: 6 }}><Chip text="Demo data" /></View>}
         </View>
         <Icon name="next" size={18} color={C.grey} />
       </View>

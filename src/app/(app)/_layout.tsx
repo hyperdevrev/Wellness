@@ -9,8 +9,9 @@ export default function AppLayout() {
     <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: C.bg } }}>
       <Stack.Screen name="home" options={TAB} />
       <Stack.Screen name="reports" options={TAB} />
+      <Stack.Screen name="history" options={TAB} />
+      <Stack.Screen name="consult" options={TAB} />
       <Stack.Screen name="connect" options={TAB} />
-      <Stack.Screen name="profile" options={TAB} />
     </Stack>
   );
 }

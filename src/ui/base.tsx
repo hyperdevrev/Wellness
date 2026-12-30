@@ -134,8 +134,9 @@ export function Donut({ size, parts, children }: { size: number; parts: { n: num
 const TABS: { label: string; icon: IconName; href: Href; path: string }[] = [
   { label: 'Home', icon: 'home', href: '/home', path: '/home' },
   { label: 'Reports', icon: 'doc', href: '/reports', path: '/reports' },
-  { label: 'Hospital API', icon: 'plug', href: '/connect', path: '/connect' },
-  { label: 'Profile', icon: 'me', href: '/profile', path: '/profile' },
+  { label: 'History', icon: 'history', href: '/history', path: '/history' },
+  { label: 'Consult', icon: 'steth', href: '/consult', path: '/consult' },
+  { label: 'API', icon: 'plug', href: '/connect', path: '/connect' },
 ];
 export function TabBar() {
   const path = usePathname();
@@ -146,7 +147,7 @@ export function TabBar() {
         const on = path === t.path;
         return (
           <Pressable key={t.label} accessibilityRole="tab" accessibilityState={{ selected: on }} onPress={() => { if (!on) router.replace(t.href); }} style={[st.center, { flex: 1, gap: 4, paddingTop: 9 }]}>
-            <View style={[st.center, { width: 52, height: 30, borderRadius: 15, backgroundColor: on ? C.tealL : 'transparent' }]}><Icon name={t.icon} size={21} color={on ? C.tealD : C.grey} width={on ? 2.2 : 1.9} /></View>
+            <View style={[st.center, { width: 48, height: 30, borderRadius: 15, backgroundColor: on ? C.tealL : 'transparent' }]}><Icon name={t.icon} size={21} color={on ? C.tealD : C.grey} width={on ? 2.2 : 1.9} /></View>
             <T size={11.5} w={on ? 700 : 500} color={on ? C.navy : C.grey} numberOfLines={1}>{t.label}</T>
           </Pressable>
         );
@@ -155,7 +156,7 @@ export function TabBar() {
   );
 }
 
-export function Screen({ title, eyebrow, back, tabs, head, footer, children, scrollKey }: { title: string; eyebrow?: string; back?: boolean; tabs?: boolean; head?: ReactNode; footer?: ReactNode; children: ReactNode; scrollKey?: string | number }) {
+export function Screen({ title, eyebrow, back, tabs, head, footer, children, scrollKey, right }: { title: string; eyebrow?: string; back?: boolean; tabs?: boolean; head?: ReactNode; footer?: ReactNode; children: ReactNode; scrollKey?: string | number; right?: ReactNode }) {
   const safe = useSafeAreaInsets();
   const ref = useRef<ComponentRef<typeof ScrollView>>(null);
   useEffect(() => { ref.current?.scrollTo({ y: 0, animated: false }); }, [scrollKey]);
@@ -173,11 +174,12 @@ export function Screen({ title, eyebrow, back, tabs, head, footer, children, scr
             {!!eyebrow && <T size={12.5} w={600} color={C.onNavy} numberOfLines={1}>{eyebrow}</T>}
             <T accessibilityRole="header" size={21} w={800} color={C.white} numberOfLines={2}>{title}</T>
           </View>
+          {right}
         </View>
         {head}
       </View>
       <ScrollView ref={ref} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={{ padding: 16, gap: 14, paddingBottom: bottom }}>{children}</ScrollView>
-      {footer && <View style={[st.footer, { bottom: (tabs ? BAR : 0) + safe.bottom + 12 }]}>{footer}</View>}
+      {footer && <View style={[st.footer, { bottom: (tabs ? BAR : 0) + (tabs ? 0 : safe.bottom) + (tabs ? 0 : 10), paddingBottom: tabs ? 10 : 2 }]}>{footer}</View>}
       {tabs && <TabBar />}
     </View>
   );
@@ -194,7 +196,7 @@ export const st = StyleSheet.create({
   segItem: { flex: 1, height: 38, borderRadius: 11 },
   glass: { width: 42, height: 42, borderRadius: 13, backgroundColor: 'rgba(255,255,255,0.13)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.22)' },
   head: { backgroundColor: C.navy, paddingHorizontal: 16, paddingBottom: 18, gap: 14, borderBottomLeftRadius: 24, borderBottomRightRadius: 24 },
-  footer: { position: 'absolute', left: 16, right: 16, flexDirection: 'row', gap: 10 },
+  footer: { position: 'absolute', left: 0, right: 0, flexDirection: 'row', gap: 10, paddingHorizontal: 16, paddingTop: 10, paddingBottom: 2, backgroundColor: 'rgba(245,247,252,0.97)' },
   bar: { position: 'absolute', left: 0, right: 0, bottom: 0, flexDirection: 'row', backgroundColor: C.white, borderTopWidth: 1, borderTopColor: C.line, boxShadow: '0px -6px 18px -12px rgba(22,31,115,0.3)' },
   line: { height: 1, backgroundColor: C.line },
 });
